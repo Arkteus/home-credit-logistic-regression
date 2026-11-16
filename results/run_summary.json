@@ -1,0 +1,86 @@
+{
+  "executed_at_utc": "2026-11-16T15:49:17.970284+00:00",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  },
+  "data_source": {
+    "official_source": "https://www.kaggle.com/competitions/home-credit-default-risk/data",
+    "source_kind": "verified public mirror",
+    "download_url": "https://huggingface.co/datasets/jamirc/home_credit_default_risk/resolve/84ffcf43ebdc369933b3d95ea950c8221d3117d5/application_tr.csv",
+    "mirror_revision": "84ffcf43ebdc369933b3d95ea950c8221d3117d5",
+    "filename": "application_train.csv",
+    "bytes": 165448797,
+    "sha256": "3a230e819e297d7045bbfefdb2d9afa4afef1ab3a8a4bd039c1d3497cb67cb50"
+  },
+  "applicants": 307511,
+  "raw_columns": 122,
+  "train_applicants": 246008,
+  "test_applicants": 61503,
+  "positive_applicants": 24825,
+  "train_prevalence": 0.08072908198107379,
+  "test_prevalence": 0.08072776937710356,
+  "features": [
+    "AGE_YEARS",
+    "EMPLOYMENT_YEARS",
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "CREDIT_INCOME_RATIO",
+    "ANNUITY_INCOME_RATIO",
+    "NAME_INCOME_TYPE",
+    "NAME_HOUSING_TYPE",
+    "FLAG_OWN_CAR",
+    "FLAG_OWN_REALTY"
+  ],
+  "random_state": 42,
+  "test_size": 0.2,
+  "class_weight": null,
+  "regularisation": "L2",
+  "C": 1.0,
+  "threshold": 0.5,
+  "fit_seconds": 0.8819392109871842,
+  "solver_iterations": 28,
+  "convergence_warnings": [],
+  "metrics": {
+    "Constant reference": {
+      "ROC_AUC": 0.5,
+      "Average_precision": 0.08072776937710356,
+      "Brier_score": 0.07421079663022367,
+      "Log_loss": 0.2805432489235385,
+      "Precision_at_0.5": 0.0,
+      "Recall_at_0.5": 0.0
+    },
+    "Logistic regression": {
+      "ROC_AUC": 0.619148974371059,
+      "Average_precision": 0.11895638773768058,
+      "Brier_score": 0.0732285781144827,
+      "Log_loss": 0.2741530656506262,
+      "Precision_at_0.5": 0.0,
+      "Recall_at_0.5": 0.0
+    }
+  },
+  "confusion_matrix_at_0_5": [
+    [
+      56538,
+      0
+    ],
+    [
+      4965,
+      0
+    ]
+  ],
+  "checks": {
+    "unique_applicants": true,
+    "binary_nonmissing_target": true,
+    "disjoint_train_test": true,
+    "training_only_imputation": true,
+    "zero_income_ratios": true,
+    "employment_sentinel": true,
+    "finite_test_probabilities": true,
+    "missing_and_unseen_inputs": true
+  }
+}

@@ -1,0 +1,3 @@
+Model,ROC_AUC,Average_precision,Brier_score,Log_loss,Precision_at_0.5,Recall_at_0.5
+Constant reference,0.5,0.0807277693771,0.0742107966302,0.280543248924,0,0
+Logistic regression,0.619148974371,0.118956387738,0.0732285781145,0.274153065651,0,0

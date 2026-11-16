@@ -1,0 +1,9 @@
+{
+  "official_source": "https://www.kaggle.com/competitions/home-credit-default-risk/data",
+  "source_kind": "verified public mirror",
+  "download_url": "https://huggingface.co/datasets/jamirc/home_credit_default_risk/resolve/84ffcf43ebdc369933b3d95ea950c8221d3117d5/application_tr.csv",
+  "mirror_revision": "84ffcf43ebdc369933b3d95ea950c8221d3117d5",
+  "filename": "application_train.csv",
+  "bytes": 165448797,
+  "sha256": "3a230e819e297d7045bbfefdb2d9afa4afef1ab3a8a4bd039c1d3497cb67cb50"
+}
