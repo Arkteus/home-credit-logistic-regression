@@ -4,3 +4,7 @@ __pycache__/
 data/*.csv
 data/*.part
 results/test_examples.csv
+heloc/.cache/
+heloc/data/
+heloc/results/
+remise/

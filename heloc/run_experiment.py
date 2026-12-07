@@ -101,9 +101,11 @@ def encode_target(series):
     return series.map({"Good": 0, "Bad": 1}).astype("int8")
 
 
-def load_data():
+def load_data(csv_path=None):
     DATA.mkdir(parents=True, exist_ok=True)
-    path = DATA / "heloc_dataset_v1.csv"
+    path = csv_path if csv_path is not None else DATA / "heloc_dataset_v1.csv"
+    if csv_path is not None and not path.is_file():
+        raise FileNotFoundError(f"HELOC CSV not found: {path}")
     if path.exists():
         body = canonical_csv(path.read_bytes())
     else:
@@ -440,11 +442,11 @@ def build_report(summary, validation_rows, final_records, coefficient_rows, vali
     (ROOT / "rapport.html").write_text(template.substitute(values), encoding="utf-8")
 
 
-def main(results_only=False):
+def main(results_only=False, csv_path=None):
     start = time.perf_counter()
     RESULTS.mkdir(parents=True, exist_ok=True)
     self_checks()
-    clean, audit, source = load_data()
+    clean, audit, source = load_data(csv_path)
     y = encode_target(clean.RiskPerformance)
     trainval, test = train_test_split(clean.index, test_size=.2, stratify=y, random_state=SEED)
     train, validation = train_test_split(trainval, test_size=.25, stratify=y.loc[trainval], random_state=SEED)
@@ -517,4 +519,6 @@ def main(results_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-only", action="store_true", help="Write the metrics and figures without generating HTML.")
-    main(results_only=parser.parse_args().results_only)
+    parser.add_argument("--data", type=Path, help="Use a local copy of the pinned HELOC CSV.")
+    args = parser.parse_args()
+    main(results_only=args.results_only, csv_path=args.data)
